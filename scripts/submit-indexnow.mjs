@@ -5,10 +5,20 @@
  * 注意：密钥仅通过环境变量传入，绝不写入前端源码或公开仓库。
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 const HOST = 'tizinews.homes';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
-const key = process.env.INDEXNOW_KEY;
+let key = process.env.INDEXNOW_KEY;
+if (!key) {
+  const envPath = path.join(process.cwd(), '.env');
+  if (fs.existsSync(envPath)) {
+    const match = fs.readFileSync(envPath, 'utf8').match(/^INDEXNOW_KEY=(.+)$/m);
+    if (match) key = match[1].trim();
+  }
+}
 const urls = process.argv.slice(2).filter((u) => u.startsWith(`https://${HOST}/`));
 
 if (!key) {
