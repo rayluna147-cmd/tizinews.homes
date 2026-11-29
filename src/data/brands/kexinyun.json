@@ -1,0 +1,89 @@
+{
+  "id": "kexinyun",
+  "name": "可信云",
+  "englishName": "KexinYun",
+  "slug": "kexinyun",
+  "logo": "/favicon.svg",
+  "description": "可信云本期月付标价 ¥15、月流量 60GB，折前每 GB 约 ¥0.25，在 ¥15 入门月付档位中提供相对多出 10GB 的月度流量。",
+  "officialUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "registrationUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "couponCode": "kxy80",
+  "monthlyPrice": 15,
+  "monthlyTraffic": 60,
+  "billingCycle": "月付",
+  "displayRank": 6,
+  "featured": true,
+  "packageData": [
+    {
+      "packageName": "月付基础参考套餐",
+      "price": 15,
+      "originalPrice": null,
+      "traffic": 60,
+      "trafficUnit": "GB",
+      "billingCycle": "月付",
+      "couponCode": "kxy80",
+      "discountVerified": false,
+      "source": "运营方提供的基础套餐档案（折前标价）",
+      "verifiedAt": "2026-11-29"
+    }
+  ],
+  "protocolData": {
+    "supported": [],
+    "verified": false,
+    "note": "暂无经过本站独立核验的协议支持清单。"
+  },
+  "routeData": {
+    "type": "待核验",
+    "verified": false,
+    "note": "暂无经过本站独立核验的线路类型与节点分布数据。"
+  },
+  "clientCompatibility": {
+    "windows": ["待核验"],
+    "macos": ["待核验"],
+    "android": ["待核验"],
+    "ios": ["待核验"],
+    "verified": false,
+    "note": "尚未完成订阅格式与各平台客户端的独立实测验证。"
+  },
+  "verifiedFacts": [
+    "月付折前标价：¥15",
+    "月度流量额度：60GB",
+    "折前每 GB 成本：¥0.25",
+    "对应优惠码：kxy80（实际折扣以结算页面为准）",
+    "本期站内编辑推荐展示位：第 6 名"
+  ],
+  "unverifiedFacts": [
+    "线路类型、节点数量与地区分布",
+    "协议类型与客户端兼容性",
+    "实际测速、延迟与晚高峰稳定性",
+    "IP 归属与流媒体/AI 服务兼容性",
+    "客服响应与退款政策"
+  ],
+  "advantages": [
+    "月付门槛仅 ¥15，且在同为 ¥15 档位中提供 60GB 月流量",
+    "折前每 GB 成本 ¥0.25，低于 ¥15/50GB 档位的 ¥0.30/GB"
+  ],
+  "limitations": [
+    "60GB 月流量仍偏向轻中度使用场景",
+    "线路、协议、速率与稳定性暂无本站独立核验数据"
+  ],
+  "editorialReview": {
+    "summary": "可信云月付 ¥15、月流量 60GB，折前单价 ¥0.25/GB。本期排在第 6 名为站内编辑推荐展示位，不代表已证明其性能最差。",
+    "rankingReason": "15 元月付、60GB 月流量，具有较低的月度支付门槛。本期设置为第六名。第六名是本期指定的站内推荐展示位置，不表示已经证明其性能最差。",
+    "reviewPath": "/reviews/kexinyun/"
+  },
+  "testReports": {
+    "status": "待核验",
+    "lastAttempt": null,
+    "note": "暂无经过本站独立核验的速度与稳定性测试报告。"
+  },
+  "sources": [
+    {
+      "label": "TIZINEWS 品牌基础资料档案",
+      "note": "记录月付折前标价、月流量、优惠码与推广注册入口",
+      "date": "2026-11-29"
+    }
+  ],
+  "updatedAt": "2026-11-29",
+  "status": "active"
+}

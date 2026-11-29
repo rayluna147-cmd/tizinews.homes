@@ -1,0 +1,42 @@
+{
+  "site": "https://tizinews.homes",
+  "updatedAt": "2026-11-29",
+  "clusters": [
+    {
+      "id": "recommend",
+      "name": "机场推荐与排行榜",
+      "pillarUrl": "/recommend/",
+      "keywords": ["梯子推荐", "机场推荐", "机场排行", "性价比机场", "稳定机场", "便宜机场", "月付机场", "年付机场", "新手机场推荐", "机场套餐价格", "机场优惠码"]
+    },
+    {
+      "id": "reviews",
+      "name": "品牌测评与档案",
+      "pillarUrl": "/reviews/",
+      "keywords": ["机场测评", "梯子测评", "机场品牌评测", "光年梯测评", "极连云测评", "快狸测评", "速界测评", "边缘测评", "可信云测评"]
+    },
+    {
+      "id": "clients",
+      "name": "客户端百科与教程",
+      "pillarUrl": "/clients/",
+      "keywords": ["Clash 机场", "Clash Verge Rev", "Shadowrocket", "小火箭机场", "Quantumult X", "Stash", "v2rayN", "v2rayNG", "sing-box"]
+    },
+    {
+      "id": "routes",
+      "name": "线路、IP 与协议知识",
+      "pillarUrl": "/routes/",
+      "keywords": ["中转机场", "直连机场", "BGP 机场", "IPLC 机场", "IEPL 机场", "原生 IP", "家宽 IP", "住宅 IP", "SS", "SSR", "V2Ray", "Trojan"]
+    },
+    {
+      "id": "guides",
+      "name": "新手指南与排错",
+      "pillarUrl": "/guides/",
+      "keywords": ["机场新手指南", "机场订阅是什么", "订阅更新失败", "节点无法使用"]
+    },
+    {
+      "id": "news",
+      "name": "行业资讯与版本观察",
+      "pillarUrl": "/news/",
+      "keywords": ["客户端版本更新", "套餐价格调整", "风险信息核验", "行业观察"]
+    }
+  ]
+}

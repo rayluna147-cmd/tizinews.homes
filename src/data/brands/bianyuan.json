@@ -1,0 +1,89 @@
+{
+  "id": "bianyuan",
+  "name": "边缘",
+  "englishName": "Bianyuan",
+  "slug": "bianyuan",
+  "logo": "/favicon.svg",
+  "description": "边缘本期月付标价 ¥25、月流量 100GB，折前每 GB 约 ¥0.25，适合更关注 100GB 流量总量且能接受较高月度预算的用户。",
+  "officialUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "registrationUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "couponCode": "xk808",
+  "monthlyPrice": 25,
+  "monthlyTraffic": 100,
+  "billingCycle": "月付",
+  "displayRank": 5,
+  "featured": true,
+  "packageData": [
+    {
+      "packageName": "月付基础参考套餐",
+      "price": 25,
+      "originalPrice": null,
+      "traffic": 100,
+      "trafficUnit": "GB",
+      "billingCycle": "月付",
+      "couponCode": "xk808",
+      "discountVerified": false,
+      "source": "运营方提供的基础套餐档案（折前标价）",
+      "verifiedAt": "2026-11-29"
+    }
+  ],
+  "protocolData": {
+    "supported": [],
+    "verified": false,
+    "note": "暂无经过本站独立核验的协议支持清单。"
+  },
+  "routeData": {
+    "type": "待核验",
+    "verified": false,
+    "note": "暂无经过本站独立核验的线路类型与节点分布数据。"
+  },
+  "clientCompatibility": {
+    "windows": ["待核验"],
+    "macos": ["待核验"],
+    "android": ["待核验"],
+    "ios": ["待核验"],
+    "verified": false,
+    "note": "尚未完成订阅格式与各平台客户端的独立实测验证。"
+  },
+  "verifiedFacts": [
+    "月付折前标价：¥25",
+    "月度流量额度：100GB",
+    "折前每 GB 成本：¥0.25",
+    "对应优惠码：xk808（实际折扣以结算页面为准）",
+    "本期站内编辑推荐展示位：第 5 名"
+  ],
+  "unverifiedFacts": [
+    "较高月付定价是否对应更高等级的线路或节点资源（待核验）",
+    "协议类型、节点数量与覆盖区域",
+    "实际速率、延迟与晚高峰稳定性",
+    "IP 类型、流媒体与 AI 服务兼容性",
+    "售后服务与退款政策"
+  ],
+  "advantages": [
+    "月度流量额度达到 100GB，能够覆盖常规日常与办公流量需求",
+    "折前每 GB 成本 ¥0.25，低于 ¥15/50GB 档位的 ¥0.30/GB"
+  ],
+  "limitations": [
+    "月付标价 ¥25，是当前六个收录品牌中月度支出最高的一档",
+    "尚无独立测试数据验证其线路与速度是否足以支撑更高月付溢价"
+  ],
+  "editorialReview": {
+    "summary": "边缘月付 ¥25、月流量 100GB，折前单价 ¥0.25/GB，适合重视流量总量且可接受 ¥25 预算的用户，本期排在第 5 名。",
+    "rankingReason": "月流量达到 100GB，但月度支出为 25 元。适合更重视月度流量总量、能够接受较高月付金额的用户。本期设置为第五名。",
+    "reviewPath": "/reviews/bianyuan/"
+  },
+  "testReports": {
+    "status": "待核验",
+    "lastAttempt": null,
+    "note": "暂无经过本站独立核验的速度与稳定性测试报告。"
+  },
+  "sources": [
+    {
+      "label": "TIZINEWS 品牌基础资料档案",
+      "note": "记录月付折前标价、月流量、优惠码与推广注册入口",
+      "date": "2026-11-29"
+    }
+  ],
+  "updatedAt": "2026-11-29",
+  "status": "active"
+}

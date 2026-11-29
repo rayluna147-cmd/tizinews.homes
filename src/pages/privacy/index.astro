@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="隐私政策 - TIZINEWS 梯子观察"
+  description="TIZINEWS 梯子观察隐私政策：静态站点不要求注册登录，不收集用户个人代理订阅链接。"
+  canonicalPath="/privacy/"
+>
+  <article class="container">
+    <div class="reading-container" style="padding: 48px 0;">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+      <h1 class="article-title">隐私政策</h1>
+      <div class="prose">
+        <p>TIZINEWS 梯子观察（tizinews.homes）为纯静态内容网站，无需用户注册账号即可浏览全部文章、品牌档案与搜索功能。</p>
+        <p>本站站内搜索由本地静态索引工具 Pagefind 在浏览器端完成，不向第三方上传您的搜索记录。当您点击外部推广链接前往第三方服务商网站时，您的数据处理将受该第三方网站的隐私政策约束。</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

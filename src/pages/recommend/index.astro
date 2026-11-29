@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RankingTable from '../../components/RankingTable.astro';
+import { getFeaturedBrands } from '../../data/brands';
+import { getCollection } from 'astro:content';
+
+const brands = getFeaturedBrands();
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'recommend')
+  .sort((a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt));
+---
+<BaseLayout
+  title="2026 机场推荐排行榜与梯子选购指南 - TIZINEWS 梯子观察"
+  description="汇总 2026 机场推荐排行榜、性价比机场、稳定机场、便宜机场、月付机场与新手选购指南，公开披露套餐标价与推广关系。"
+  canonicalPath="/recommend/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场推荐' }]} />
+      <div class="section-eyebrow">RECOMMENDATION HUB</div>
+      <h1 class="article-title">机场推荐中心与排行榜</h1>
+      <p class="section-desc" style="margin-bottom: 24px;">
+        围绕梯子推荐、机场排行、性价比、月付预算与新手入门，整理可核验的套餐资料与选购标准。
+      </p>
+
+      <div class="subnav">
+        <a href="/recommend/" aria-current="page">机场推荐排行榜</a>
+        <a href="/recommend/2026-tizi-tuijian/">2026 梯子推荐</a>
+        <a href="/recommend/xingjiabi-jichang/">性价比机场</a>
+        <a href="/recommend/wending-jichang/">稳定机场</a>
+        <a href="/recommend/pianyi-jichang/">便宜机场</a>
+        <a href="/recommend/yuefu-jichang/">月付机场</a>
+        <a href="/recommend/xinshou-jichang-tuijian/">新手机场推荐</a>
+        <a href="/brands/compare/">机场品牌对比</a>
+      </div>
+
+      <RankingTable brands={brands} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom: 20px;">机场推荐专题文章</h2>
+      <div class="editorial-list">
+        {articles.map((art) => (
+          <article class="editorial-row">
+            <div class="editorial-meta">{art.data.subcategory} · {art.data.updatedAt}</div>
+            <div>
+              <h3 class="editorial-title">
+                <a href={`/recommend/${art.id}/`}>{art.data.title}</a>
+              </h3>
+              <p class="editorial-excerpt">{art.data.description}</p>
+            </div>
+            <a href={`/recommend/${art.id}/`} class="section-more">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

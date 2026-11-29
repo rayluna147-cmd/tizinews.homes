@@ -1,0 +1,80 @@
+[
+  {
+    "brandId": "guangnian-ti",
+    "packageName": "月付基础参考套餐",
+    "price": 18,
+    "originalPrice": null,
+    "traffic": 120,
+    "trafficUnit": "GB",
+    "billingCycle": "月付",
+    "couponCode": "GNT80",
+    "discountVerified": false,
+    "source": "TIZINEWS 首批品牌档案（折前标价）",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "brandId": "jilianyun",
+    "packageName": "月付基础参考套餐",
+    "price": 18,
+    "originalPrice": null,
+    "traffic": 100,
+    "trafficUnit": "GB",
+    "billingCycle": "月付",
+    "couponCode": "JLY888",
+    "discountVerified": false,
+    "source": "TIZINEWS 首批品牌档案（折前标价）",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "brandId": "kuaili",
+    "packageName": "月付基础参考套餐",
+    "price": 15,
+    "originalPrice": null,
+    "traffic": 50,
+    "trafficUnit": "GB",
+    "billingCycle": "月付",
+    "couponCode": "kl888",
+    "discountVerified": false,
+    "source": "TIZINEWS 首批品牌档案（折前标价）",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "brandId": "sujie",
+    "packageName": "月付基础参考套餐",
+    "price": 15,
+    "originalPrice": null,
+    "traffic": 50,
+    "trafficUnit": "GB",
+    "billingCycle": "月付",
+    "couponCode": "sujie888",
+    "discountVerified": false,
+    "source": "TIZINEWS 首批品牌档案（折前标价）",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "brandId": "bianyuan",
+    "packageName": "月付基础参考套餐",
+    "price": 25,
+    "originalPrice": null,
+    "traffic": 100,
+    "trafficUnit": "GB",
+    "billingCycle": "月付",
+    "couponCode": "xk808",
+    "discountVerified": false,
+    "source": "TIZINEWS 首批品牌档案（折前标价）",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "brandId": "kexinyun",
+    "packageName": "月付基础参考套餐",
+    "price": 15,
+    "originalPrice": null,
+    "traffic": 60,
+    "trafficUnit": "GB",
+    "billingCycle": "月付",
+    "couponCode": "kxy80",
+    "discountVerified": false,
+    "source": "TIZINEWS 首批品牌档案（折前标价）",
+    "verifiedAt": "2026-11-29"
+  }
+]

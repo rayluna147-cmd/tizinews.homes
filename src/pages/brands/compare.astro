@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getAllBrands, getPricePerGB } from '../../data/brands';
+import { getPriceHistory } from '../../data/packages';
+import { SITE_META } from '../../data/navigation';
+
+const brands = getAllBrands();
+const history = getPriceHistory();
+---
+<BaseLayout
+  title="机场品牌横向对比｜套餐价格、流量与优惠码一览 - TIZINEWS"
+  description="横向对比光年梯、极连云、快狸、速界、边缘、可信云等机场品牌的月付折前标价、月流量、折前每 GB 成本、优惠码与历史价格记录。"
+  canonicalPath="/brands/compare/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[
+        { label: '首页', href: '/' },
+        { label: '全部品牌档案', href: '/brands/' },
+        { label: '横向对比' },
+      ]} />
+      <div class="section-eyebrow">COMPARISON MATRIX</div>
+      <h1 class="article-title">机场品牌套餐横向对比</h1>
+      <p class="section-desc">
+        同一维度对比所有收录品牌的折前月付标价、月流量额度、折前每 GB 成本、优惠码与核验状态。
+      </p>
+
+      <div class="disclosure-box">
+        <strong>核验与披露：</strong>{SITE_META.rankingDisclosure} {SITE_META.affiliateDisclosure} {SITE_META.couponDisclosure}
+      </div>
+
+      <div class="table-wrap" style="margin-top: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>推荐位</th>
+              <th>品牌</th>
+              <th>月付折前标价</th>
+              <th>月流量</th>
+              <th>折前每 GB</th>
+              <th>优惠码</th>
+              <th>线路/协议/速率</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+              <tr>
+                <td class="mono">#{String(b.displayRank).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                <td class="mono">¥{b.monthlyPrice}</td>
+                <td class="mono">{b.monthlyTraffic}GB</td>
+                <td class="mono">¥{getPricePerGB(b)}</td>
+                <td><span class="coupon-code">{b.couponCode}</span></td>
+                <td class="muted">待核验</td>
+                <td>
+                  <a href={b.editorialReview.reviewPath} class="accent" style="margin-right: 12px;">测评</a>
+                  <a href={b.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">注册↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom: 16px;">套餐价格历史变更记录</h2>
+      <p class="section-desc" style="margin-bottom: 20px;">
+        本站独立保留套餐价格历史记录，后续价格变动仅追加记录，不覆盖历史档案。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>旧价格</th>
+              <th>当前折前标价</th>
+              <th>流量</th>
+              <th>优惠码</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.map((item) => (
+              <tr>
+                <td class="mono">{item.changedAt}</td>
+                <td>{item.brandName}</td>
+                <td>{item.packageName}</td>
+                <td class="mono">{item.oldPrice === null ? '初始建档' : `¥${item.oldPrice}`}</td>
+                <td class="mono">¥{item.newPrice}</td>
+                <td class="mono">{item.trafficGB}GB</td>
+                <td><span class="coupon-code">{item.couponCode}</span></td>
+                <td class="muted">{item.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

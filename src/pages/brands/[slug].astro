@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getAllBrands, getPricePerGB, generateBrandKeywords } from '../../data/brands';
+import { getPriceHistory } from '../../data/packages';
+import { SITE_META } from '../../data/navigation';
+
+export async function getStaticPaths() {
+  const brands = getAllBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const history = getPriceHistory(brand.id);
+const keywords = generateBrandKeywords(brand);
+---
+<BaseLayout
+  title={`${brand.name}品牌档案｜套餐价格、优惠码与核验清单 - TIZINEWS`}
+  description={`${brand.name}（${brand.englishName}）独立品牌档案：月付折前标价 ¥${brand.monthlyPrice}、月流量 ${brand.monthlyTraffic}GB、优惠码 ${brand.couponCode} 及已核实/待核验资料清单。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[
+        { label: '首页', href: '/' },
+        { label: '全部品牌档案', href: '/brands/' },
+        { label: brand.name },
+      ]} />
+      <div class="section-eyebrow">BRAND PROFILE · #{String(brand.displayRank).padStart(2, '0')}</div>
+      <h1 class="article-title">{brand.name}（{brand.englishName}）品牌档案</h1>
+      <p class="section-desc">{brand.description}</p>
+
+      <div class="disclosure-box">
+        <strong>推广与排序声明：</strong>{SITE_META.affiliateDisclosure} 本期编辑推荐第 {brand.displayRank} 位不等同于独立测速排名。{SITE_META.couponDisclosure}
+      </div>
+
+      <div class="paper-panel" style="margin: 24px 0;">
+        <div class="grid-4">
+          <div>
+            <span class="rank-metric-label">月付折前标价</span>
+            <span class="rank-metric-val">¥{brand.monthlyPrice}</span>
+          </div>
+          <div>
+            <span class="rank-metric-label">月流量额度</span>
+            <span class="rank-metric-val">{brand.monthlyTraffic}GB</span>
+          </div>
+          <div>
+            <span class="rank-metric-label">折前每 GB 成本</span>
+            <span class="rank-metric-val">¥{getPricePerGB(brand)}</span>
+          </div>
+          <div>
+            <span class="rank-metric-label">对应优惠码</span>
+            <span class="coupon-code">{brand.couponCode}</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href={brand.editorialReview.reviewPath} class="btn btn-primary">阅读 5000 字独立测评</a>
+          <a
+            href={brand.registrationUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="btn btn-accent"
+          >
+            前往 {brand.name} 注册 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="paper-panel">
+          <h2 style="margin-top: 0; font-size: 20px;">已核实的基础资料</h2>
+          <ul>
+            {brand.verifiedFacts.map((item) => <li>{item}</li>)}
+          </ul>
+          <h3 style="font-size: 17px;">编辑排序理由</h3>
+          <p class="muted" style="margin-bottom: 0;">{brand.editorialReview.rankingReason}</p>
+        </div>
+
+        <div class="paper-panel">
+          <h2 style="margin-top: 0; font-size: 20px;">暂无本站独立核验数据的项目</h2>
+          <ul>
+            {brand.unverifiedFacts.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="muted" style="font-size: 13px; margin-bottom: 0;">
+            最后档案更新时间：{brand.updatedAt}
+          </p>
+        </div>
+      </div>
+
+      {history.length > 0 && (
+        <div style="margin-top: 32px;">
+          <h2 style="font-size: 20px;">价格与优惠码历史记录</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>套餐</th>
+                  <th>折前标价</th>
+                  <th>流量</th>
+                  <th>优惠码</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((h) => (
+                  <tr>
+                    <td class="mono">{h.changedAt}</td>
+                    <td>{h.packageName}</td>
+                    <td class="mono">¥{h.newPrice}</td>
+                    <td class="mono">{h.trafficGB}GB</td>
+                    <td><span class="coupon-code">{h.couponCode}</span></td>
+                    <td class="muted">{h.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      <div style="margin-top: 28px;">
+        <h2 style="font-size: 18px;">自动关联的品牌研究主题</h2>
+        <p class="muted" style="font-size: 14px;">
+          {keywords.join(' · ')}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

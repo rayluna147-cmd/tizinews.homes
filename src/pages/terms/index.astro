@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="使用条款与免责声明 - TIZINEWS 梯子观察"
+  description="TIZINEWS 梯子观察使用条款与免责声明，明确内容仅供参考及用户合规使用责任。"
+  canonicalPath="/terms/"
+>
+  <article class="container">
+    <div class="reading-container" style="padding: 48px 0;">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '使用条款' }]} />
+      <h1 class="article-title">使用条款与免责声明</h1>
+      <div class="prose">
+        <p>本站所有文章、品牌资料、套餐价格对比与客户端技术教程仅供信息参考与技术学习使用。请读者在使用任何网络工具与第三方服务时，自觉遵守所在国家与地区的法律法规。</p>
+        <p>第三方服务商的套餐价格、流量额度、优惠码规则与服务状态可能随时变动，请以服务商官方结算页面与条款为准。</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

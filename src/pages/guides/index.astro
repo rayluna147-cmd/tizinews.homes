@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles')).filter(
+  (a) => a.data.category === 'guides' || a.id === 'xinshou-jichang-tuijian' || a.data.category === 'clients'
+);
+---
+<BaseLayout
+  title="机场教程指南｜新手入门、订阅导入与连接排错 - TIZINEWS"
+  description="TIZINEWS 教程中心：涵盖机场新手指南、订阅原理、全平台客户端导入步骤、订阅更新失败与无法连接排查方法。"
+  canonicalPath="/guides/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '教程指南' }]} />
+      <div class="section-eyebrow">TUTORIALS & TROUBLESHOOTING</div>
+      <h1 class="article-title">机场教程指南与故障排查</h1>
+      <p class="section-desc">
+        从零基础认识订阅链接，到多平台客户端导入与常见断连排错，按步骤解决实际问题。
+      </p>
+
+      <div class="editorial-list" style="margin-top: 28px;">
+        {articles.map((art) => (
+          <article class="editorial-row">
+            <div class="editorial-meta">{art.data.subcategory} · {art.data.updatedAt}</div>
+            <div>
+              <h2 class="editorial-title">
+                <a href={`/${art.data.category}/${art.id}/`}>{art.data.title}</a>
+              </h2>
+              <p class="editorial-excerpt">{art.data.description}</p>
+            </div>
+            <a href={`/${art.data.category}/${art.id}/`} class="section-more">查看教程 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

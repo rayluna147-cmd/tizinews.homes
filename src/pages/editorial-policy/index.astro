@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="编辑原则与核验规范 - TIZINEWS 梯子观察"
+  description="TIZINEWS 梯子观察的采编标准：事实与待核验分离、不编造测速与线路、透明排名与公开推广披露。"
+  canonicalPath="/editorial-policy/"
+>
+  <article class="container">
+    <div class="reading-container" style="padding: 48px 0;">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '编辑原则' }]} />
+      <h1 class="article-title">编辑原则与资料核验规范</h1>
+      <div class="prose">
+        <h2>1. 严禁虚构未核验数据</h2>
+        <p>在未取得本站独立实测样本前，绝不为任何品牌编造 IPLC/IEPL 专线、BGP、原生/住宅 IP、节点数量、下载速度、延迟、晚高峰表现、流媒体/AI 解锁或退款政策。所有未核验项均明确标注“暂无经过本站独立核验的数据”。</p>
+        <h2>2. 透明区分展示排序与客观测速</h2>
+        <p>本站排行榜明确标明为“本期编辑推荐展示顺序”，不等同于客观性能测试排名。所有套餐价格均按折前标价记录，未核验优惠码折扣比例前不虚构折后价。</p>
+        <h2>3. 保留价格历史记录</h2>
+        <p>当品牌套餐价格或流量发生调整时，本站将在历史档案中追加变更记录与更新时间，不覆盖旧数据。</p>
+        <h2>4. 准确区分技术概念</h2>
+        <p>在客户端、内核、协议、线路与 IP 知识文章中，严格区分各层级概念，并对已停止维护的软件（如 Clash for Windows）作出明确标注。</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

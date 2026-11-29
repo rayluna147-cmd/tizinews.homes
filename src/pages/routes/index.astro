@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles')).filter((a) => a.data.category === 'routes');
+---
+<BaseLayout
+  title="线路与协议知识库｜中转、BGP、IPLC/IEPL、IP 与代理协议 - TIZINEWS"
+  description="系统讲解中转机场、直连机场、BGP、IPLC 与 IEPL 专线、原生/住宅/家宽 IP 以及 SS、SSR、V2Ray、Trojan 协议的技术区别。"
+  canonicalPath="/routes/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '线路与协议' }]} />
+      <div class="section-eyebrow">NETWORK ROUTES & PROTOCOLS</div>
+      <h1 class="article-title">线路、IP 与协议技术知识</h1>
+      <p class="section-desc">
+        拒绝营销话术混淆：严格区分传输协议、跨境线路架构与出口 IP 归属类型。
+      </p>
+
+      <div class="editorial-list" style="margin-top: 28px;">
+        {articles.map((art) => (
+          <article class="editorial-row">
+            <div class="editorial-meta">{art.data.subcategory} · {art.data.updatedAt}</div>
+            <div>
+              <h2 class="editorial-title">
+                <a href={`/routes/${art.id}/`}>{art.data.title}</a>
+              </h2>
+              <p class="editorial-excerpt">{art.data.description}</p>
+            </div>
+            <a href={`/routes/${art.id}/`} class="section-more">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

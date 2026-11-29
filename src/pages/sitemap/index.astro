@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getAllBrands } from '../../data/brands';
+import { getCollection } from 'astro:content';
+
+const brands = getAllBrands();
+const reviews = (await getCollection('reviews')).sort((a, b) => a.data.displayRank - b.data.displayRank);
+const articles = await getCollection('articles');
+---
+<BaseLayout
+  title="HTML 网站地图（Sitemap） - TIZINEWS 梯子观察"
+  description="TIZINEWS 梯子观察完整站内目录导航，快速访问机场推荐、品牌测评、品牌档案、客户端百科、线路与协议知识及合规页面。"
+  canonicalPath="/sitemap/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: 'HTML Sitemap' }]} />
+      <h1 class="article-title">网站地图（HTML Sitemap）</h1>
+      <p class="section-desc" style="margin-bottom: 28px;">
+        XML Sitemap 索引地址：<a href="/sitemap-index.xml" class="accent mono">/sitemap-index.xml</a>
+      </p>
+
+      <div class="grid-2">
+        <div class="paper-panel">
+          <h2 style="margin-top: 0;">核心栏目与品牌档案</h2>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/recommend/">机场推荐中心</a></li>
+            <li><a href="/reviews/">品牌测评中心</a></li>
+            <li><a href="/brands/">全部品牌档案</a></li>
+            <li><a href="/brands/compare/">机场套餐横向对比</a></li>
+            <li><a href="/clients/">客户端百科</a></li>
+            <li><a href="/routes/">线路与协议知识</a></li>
+            <li><a href="/guides/">教程指南</a></li>
+            <li><a href="/news/">行业资讯</a></li>
+            <li><a href="/search/">站内搜索</a></li>
+          </ul>
+
+          <h3>全部品牌独立档案</h3>
+          <ul>
+            {brands.map((b) => (
+              <li><a href={`/brands/${b.slug}/`}>{b.name}品牌档案</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="paper-panel">
+          <h2 style="margin-top: 0;">品牌测评文章</h2>
+          <ul>
+            {reviews.map((r) => (
+              <li><a href={`/reviews/${r.id}/`}>{r.data.title}</a></li>
+            ))}
+          </ul>
+
+          <h3>专题与百科文章</h3>
+          <ul>
+            {articles.map((a) => (
+              <li><a href={`/${a.data.category}/${a.id}/`}>{a.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

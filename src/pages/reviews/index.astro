@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { getAllBrands, getPricePerGB } from '../../data/brands';
+
+const reviews = (await getCollection('reviews')).sort((a, b) => a.data.displayRank - b.data.displayRank);
+const brands = getAllBrands();
+---
+<BaseLayout
+  title="机场品牌测评中心｜独立资料档案与套餐评测 - TIZINEWS"
+  description="TIZINEWS 梯子观察品牌测评中心：收录光年梯、极连云、快狸、速界、边缘、可信云等机场品牌的独立深度测评与待核验项目清单。"
+  canonicalPath="/reviews/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '品牌测评' }]} />
+      <div class="section-eyebrow">BRAND REVIEWS</div>
+      <h1 class="article-title">机场品牌独立测评中心</h1>
+      <p class="section-desc">
+        每篇品牌测评均独立撰写，严格区分已核实套餐数据与待核验技术指标，拒绝模板复制与虚构测速。
+      </p>
+
+      <div class="subnav">
+        <a href="/reviews/" aria-current="page">全部品牌测评</a>
+        <a href="/brands/">全部品牌档案</a>
+        <a href="/brands/compare/">机场横向对比</a>
+        <a href="/recommend/jichang-taocan-jiage/">机场套餐价格</a>
+        <a href="/recommend/jichang-youhuima/">机场优惠码</a>
+      </div>
+
+      <div class="editorial-list">
+        {reviews.map((review) => {
+          const brand = brands.find((b) => b.id === review.data.brandId);
+          return (
+            <article class="editorial-row">
+              <div class="editorial-meta">
+                #{String(review.data.displayRank).padStart(2, '0')} · {brand ? `¥${brand.monthlyPrice}/${brand.monthlyTraffic}GB` : ''}
+              </div>
+              <div>
+                <h2 class="editorial-title">
+                  <a href={`/reviews/${review.id}/`}>{review.data.title}</a>
+                </h2>
+                <p class="editorial-excerpt">{review.data.description}</p>
+                {brand && (
+                  <p class="editorial-meta" style="margin-top: 8px;">
+                    折前每 GB：¥{getPricePerGB(brand)} · 优惠码：{brand.couponCode} · 更新：{review.data.updatedAt}
+                  </p>
+                )}
+              </div>
+              <a href={`/reviews/${review.id}/`} class="btn btn-outline btn-sm">阅读测评</a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

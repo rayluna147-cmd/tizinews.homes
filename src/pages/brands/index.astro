@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getAllBrands, getPricePerGB } from '../../data/brands';
+import { SITE_META } from '../../data/navigation';
+
+const brands = getAllBrands();
+---
+<BaseLayout
+  title="全部机场品牌档案库｜动态品牌数据库 - TIZINEWS 梯子观察"
+  description="浏览 TIZINEWS 梯子观察动态机场品牌数据库，查看每个品牌的月付折前标价、月流量、折前每 GB 成本、优惠码与核验状态。"
+  canonicalPath="/brands/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '全部品牌档案' }]} />
+      <div class="section-eyebrow">DYNAMIC BRAND DATABASE</div>
+      <h1 class="article-title">全部机场品牌档案</h1>
+      <p class="section-desc">
+        当前共收录 {brands.length} 个品牌（数据库支持持续动态扩展）。点击任意品牌可查看独立档案、历史价格记录与关键词主题。
+      </p>
+
+      <div class="disclosure-box">
+        <strong>披露声明：</strong>{SITE_META.rankingDisclosure} {SITE_META.affiliateDisclosure}
+      </div>
+
+      <div class="grid-3" style="margin-top: 24px;">
+        {brands.map((b) => (
+          <article class="paper-panel">
+            <div class="editorial-meta" style="margin-bottom: 8px;">编辑推荐位 #{String(b.displayRank).padStart(2, '0')}</div>
+            <h2 style="margin: 0 0 8px; font-size: 20px;">
+              <a href={`/brands/${b.slug}/`}>{b.name}</a>
+            </h2>
+            <p class="muted" style="font-size: 14px; margin: 0 0 14px;">{b.description}</p>
+            <div class="mono" style="font-size: 14px; margin-bottom: 14px;">
+              ¥{b.monthlyPrice}/月 · {b.monthlyTraffic}GB · ¥{getPricePerGB(b)}/GB
+            </div>
+            <div style="margin-bottom: 16px;">
+              优惠码：<span class="coupon-code">{b.couponCode}</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm">品牌档案</a>
+              <a href={b.editorialReview.reviewPath} class="btn btn-outline btn-sm">深度测评</a>
+              <a
+                href={b.registrationUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-accent btn-sm"
+              >
+                注册 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

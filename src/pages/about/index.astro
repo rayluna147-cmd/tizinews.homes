@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="关于我们｜TIZINEWS 梯子观察"
+  description="了解 TIZINEWS 梯子观察的品牌定位、独立第三方内容立场与资料核验方法。"
+  canonicalPath="/about/"
+>
+  <article class="container">
+    <div class="reading-container" style="padding: 48px 0;">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '关于我们' }]} />
+      <h1 class="article-title">关于 TIZINEWS 梯子观察</h1>
+      <div class="prose">
+        <p><strong>TIZINEWS 梯子观察（tizinews.homes）</strong>是一个专注于中文梯子推荐、机场品牌档案、套餐价格比较、客户端教程、网络线路知识与行业资讯的独立第三方内容平台。</p>
+        <p>我们的核心口号是：<strong>选之前，先看资料；买之前，先看测评。</strong></p>
+        <p>本站不隶属于任何机场服务商，也不冒充任何品牌官方站点。我们致力于把零散、混乱的套餐价格、优惠码与客户端技术信息整理清楚，同时明确标注哪些指标已经核实、哪些指标尚待独立测试，帮助用户在充分知情的前提下作出理性选择。</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

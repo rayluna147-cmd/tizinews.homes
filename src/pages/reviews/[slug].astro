@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection, render } from 'astro:content';
+import { getBrandById, getPricePerGB } from '../../data/brands';
+import { SITE_META } from '../../data/navigation';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  return reviews.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const brand = getBrandById(entry.data.brandId);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  name: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt,
+  dateModified: entry.data.updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: 'TIZINEWS 梯子观察',
+    url: 'https://tizinews.homes',
+  },
+  itemReviewed: {
+    '@type': 'Service',
+    name: entry.data.brandName,
+  },
+};
+---
+<BaseLayout
+  title={`${entry.data.title} - TIZINEWS 梯子观察`}
+  description={entry.data.description}
+  canonicalPath={`/reviews/${entry.id}/`}
+  ogType="article"
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  jsonLd={jsonLd}
+>
+  <article class="container">
+    <div class="reading-container">
+      <header class="article-header">
+        <Breadcrumbs items={[
+          { label: '首页', href: '/' },
+          { label: '品牌测评', href: '/reviews/' },
+          { label: `${entry.data.brandName}测评` },
+        ]} />
+        <h1 class="article-title">{entry.data.title}</h1>
+        <div class="article-meta-bar">
+          <span>作者：{entry.data.author}</span>
+          <span>编辑推荐位：第 {entry.data.displayRank} 名</span>
+          <span>发布：{entry.data.publishedAt}</span>
+          <span>更新：{entry.data.updatedAt}</span>
+        </div>
+      </header>
+
+      <div class="quick-answer">
+        <div class="quick-answer-label">核心结论 / QUICK ANSWER</div>
+        <p style="margin: 0;">{entry.data.quickAnswer}</p>
+      </div>
+
+      {brand && (
+        <div class="paper-panel" style="margin-bottom: 28px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <div class="section-eyebrow">BRAND SNAPSHOT</div>
+              <strong>{brand.name}</strong> · 月付折前 <span class="mono">¥{brand.monthlyPrice}</span> · 月流量 <span class="mono">{brand.monthlyTraffic}GB</span> · 折前 <span class="mono">¥{getPricePerGB(brand)}/GB</span>
+              <div style="margin-top: 8px;">
+                优惠码：<span class="coupon-code">{brand.couponCode}</span>
+                <span class="muted" style="font-size: 13px; margin-left: 8px;">{SITE_META.couponDisclosure}</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-outline btn-sm">品牌档案</a>
+              <a
+                href={brand.registrationUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-accent btn-sm"
+              >
+                前往注册 ↗
+              </a>
+            </div>
+          </div>
+          <p class="muted" style="font-size: 13px; margin: 12px 0 0;">
+            {SITE_META.affiliateDisclosure}
+          </p>
+        </div>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,90 @@
+{
+  "id": "kuaili",
+  "name": "快狸",
+  "englishName": "Kuaili",
+  "slug": "kuaili",
+  "logo": "/favicon.svg",
+  "description": "快狸本期月付标价 ¥15、月流量 50GB，折前每 GB 约 ¥0.30，月度门槛较低，适合控制月度支出的轻量使用场景。",
+  "officialUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "registrationUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "couponCode": "kl888",
+  "monthlyPrice": 15,
+  "monthlyTraffic": 50,
+  "billingCycle": "月付",
+  "displayRank": 3,
+  "featured": true,
+  "packageData": [
+    {
+      "packageName": "月付基础参考套餐",
+      "price": 15,
+      "originalPrice": null,
+      "traffic": 50,
+      "trafficUnit": "GB",
+      "billingCycle": "月付",
+      "couponCode": "kl888",
+      "discountVerified": false,
+      "source": "运营方提供的基础套餐档案（折前标价）",
+      "verifiedAt": "2026-11-29"
+    }
+  ],
+  "protocolData": {
+    "supported": [],
+    "verified": false,
+    "note": "暂无经过本站独立核验的协议支持清单。"
+  },
+  "routeData": {
+    "type": "待核验",
+    "verified": false,
+    "note": "暂无经过本站独立核验的线路类型与节点分布数据。"
+  },
+  "clientCompatibility": {
+    "windows": ["待核验"],
+    "macos": ["待核验"],
+    "android": ["待核验"],
+    "ios": ["待核验"],
+    "verified": false,
+    "note": "尚未完成订阅格式与各平台客户端的独立实测验证。"
+  },
+  "verifiedFacts": [
+    "月付折前标价：¥15",
+    "月度流量额度：50GB",
+    "折前每 GB 成本：¥0.30",
+    "对应优惠码：kl888（实际折扣以结算页面为准）",
+    "本期站内编辑推荐展示位：第 3 名"
+  ],
+  "unverifiedFacts": [
+    "线路架构与节点地区分布",
+    "协议类型与客户端兼容性",
+    "下载/上传速度与晚高峰稳定性",
+    "IP 归属与流媒体/AI 服务解锁情况",
+    "售后服务与退款政策"
+  ],
+  "advantages": [
+    "月付标价 ¥15，属于当前六个品牌中的低门槛档位",
+    "适合每月流量消耗在 50GB 以内、希望压低月度固定开支的用户"
+  ],
+  "limitations": [
+    "月流量为 50GB，高频视频或大文件下载场景可能捉襟见肘",
+    "折前每 GB 成本 ¥0.30，高于 ¥18 档位的大流量套餐",
+    "线路、速率与稳定性暂无本站独立核验数据"
+  ],
+  "editorialReview": {
+    "summary": "快狸月付 ¥15、月流量 50GB，折前单价 ¥0.30/GB，适合预算敏感的轻量用户，本期排在第 3 名。",
+    "rankingReason": "月付门槛为 15 元，适合希望控制月度支出的用户。月流量为 50GB，需要根据实际使用量判断是否足够。本期设置为第三名。",
+    "reviewPath": "/reviews/kuaili/"
+  },
+  "testReports": {
+    "status": "待核验",
+    "lastAttempt": null,
+    "note": "暂无经过本站独立核验的速度与稳定性测试报告。"
+  },
+  "sources": [
+    {
+      "label": "TIZINEWS 品牌基础资料档案",
+      "note": "记录月付折前标价、月流量、优惠码与推广注册入口",
+      "date": "2026-11-29"
+    }
+  ],
+  "updatedAt": "2026-11-29",
+  "status": "active"
+}

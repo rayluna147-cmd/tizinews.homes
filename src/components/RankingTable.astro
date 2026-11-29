@@ -1,0 +1,63 @@
+---
+import type { BrandRecord } from '../data/types';
+import { getPricePerGB } from '../data/brands';
+import { SITE_META } from '../data/navigation';
+
+interface Props {
+  brands: BrandRecord[];
+  showReason?: boolean;
+}
+
+const { brands, showReason = true } = Astro.props;
+---
+<div class="disclosure-box">
+  <strong>排名与推广说明：</strong>{SITE_META.rankingDisclosure} {SITE_META.affiliateDisclosure} {SITE_META.couponDisclosure}
+</div>
+
+<div class="ranking-list">
+  {brands.map((brand) => (
+    <div class="ranking-item">
+      <div class="rank-num">#{String(brand.displayRank).padStart(2, '0')}</div>
+      <div>
+        <h3 class="rank-brand-name">
+          <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+        </h3>
+        <p class="rank-brand-meta">
+          本期编辑推荐第 {brand.displayRank} 位 · 线路/测速：待核验
+        </p>
+        {showReason && (
+          <p class="rank-brand-meta" style="margin-top: 6px;">
+            {brand.editorialReview.rankingReason}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <span class="rank-metric-label">月付标价（折前）</span>
+        <span class="rank-metric-val">¥{brand.monthlyPrice}</span>
+      </div>
+
+      <div>
+        <span class="rank-metric-label">月流量 / 折前每GB</span>
+        <span class="rank-metric-val">{brand.monthlyTraffic}GB · ¥{getPricePerGB(brand)}</span>
+      </div>
+
+      <div>
+        <span class="rank-metric-label">优惠码（结算页为准）</span>
+        <span class="coupon-code">{brand.couponCode}</span>
+      </div>
+
+      <div class="rank-actions">
+        <a href={brand.editorialReview.reviewPath} class="btn btn-outline btn-sm">深度测评</a>
+        <a
+          href={brand.registrationUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="btn btn-accent btn-sm"
+        >
+          前往注册 ↗
+        </a>
+      </div>
+    </div>
+  ))}
+</div>

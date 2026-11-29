@@ -1,0 +1,68 @@
+[
+  {
+    "brandId": "guangnian-ti",
+    "brandName": "光年梯",
+    "packageName": "月付基础参考套餐",
+    "oldPrice": null,
+    "newPrice": 18,
+    "trafficGB": 120,
+    "couponCode": "GNT80",
+    "changedAt": "2026-11-29",
+    "note": "初始建档记录（折前标价，未核验优惠码实际折扣）"
+  },
+  {
+    "brandId": "jilianyun",
+    "brandName": "极连云",
+    "packageName": "月付基础参考套餐",
+    "oldPrice": null,
+    "newPrice": 18,
+    "trafficGB": 100,
+    "couponCode": "JLY888",
+    "changedAt": "2026-11-29",
+    "note": "初始建档记录（折前标价，未核验优惠码实际折扣）"
+  },
+  {
+    "brandId": "kuaili",
+    "brandName": "快狸",
+    "packageName": "月付基础参考套餐",
+    "oldPrice": null,
+    "newPrice": 15,
+    "trafficGB": 50,
+    "couponCode": "kl888",
+    "changedAt": "2026-11-29",
+    "note": "初始建档记录（折前标价，未核验优惠码实际折扣）"
+  },
+  {
+    "brandId": "sujie",
+    "brandName": "速界",
+    "packageName": "月付基础参考套餐",
+    "oldPrice": null,
+    "newPrice": 15,
+    "trafficGB": 50,
+    "couponCode": "sujie888",
+    "changedAt": "2026-11-29",
+    "note": "初始建档记录（折前标价，未核验优惠码实际折扣）"
+  },
+  {
+    "brandId": "bianyuan",
+    "brandName": "边缘",
+    "packageName": "月付基础参考套餐",
+    "oldPrice": null,
+    "newPrice": 25,
+    "trafficGB": 100,
+    "couponCode": "xk808",
+    "changedAt": "2026-11-29",
+    "note": "初始建档记录（折前标价，未核验优惠码实际折扣）"
+  },
+  {
+    "brandId": "kexinyun",
+    "brandName": "可信云",
+    "packageName": "月付基础参考套餐",
+    "oldPrice": null,
+    "newPrice": 15,
+    "trafficGB": 60,
+    "couponCode": "kxy80",
+    "changedAt": "2026-11-29",
+    "note": "初始建档记录（折前标价，未核验优惠码实际折扣）"
+  }
+]

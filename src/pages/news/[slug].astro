@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles
+    .filter((a) => a.data.category === 'news')
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout
+  title={`${entry.data.title} - TIZINEWS 梯子观察`}
+  description={entry.data.description}
+  canonicalPath={`/news/${entry.id}/`}
+  ogType="article"
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+>
+  <article class="container">
+    <div class="reading-container">
+      <header class="article-header">
+        <Breadcrumbs items={[
+          { label: '首页', href: '/' },
+          { label: '行业资讯', href: '/news/' },
+          { label: entry.data.subcategory },
+        ]} />
+        <h1 class="article-title">{entry.data.title}</h1>
+        <div class="article-meta-bar">
+          <span>栏目：{entry.data.subcategory}</span>
+          <span>发布：{entry.data.publishedAt}</span>
+          <span>更新：{entry.data.updatedAt}</span>
+        </div>
+      </header>
+
+      <div class="quick-answer">
+        <div class="quick-answer-label">资讯要点 / SUMMARY</div>
+        <p style="margin: 0;">{entry.data.quickAnswer}</p>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

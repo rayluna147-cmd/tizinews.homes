@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RankingTable from '../components/RankingTable.astro';
+import { getFeaturedBrands, getPricePerGB } from '../data/brands';
+import { getCollection } from 'astro:content';
+
+const featuredBrands = getFeaturedBrands();
+const allReviews = (await getCollection('reviews')).sort((a, b) => a.data.displayRank - b.data.displayRank);
+const allArticles = await getCollection('articles');
+
+const clientArticles = allArticles.filter((a) => a.data.category === 'clients').slice(0, 6);
+const routeArticles = allArticles.filter((a) => a.data.category === 'routes').slice(0, 5);
+const guideArticles = allArticles.filter((a) => a.data.category === 'guides' || a.id === 'xinshou-jichang-tuijian');
+const newsArticles = allArticles.filter((a) => a.data.category === 'news');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'TIZINEWS 梯子观察',
+  url: 'https://tizinews.homes/',
+  description: 'TIZINEWS 梯子观察提供机场推荐、梯子推荐、机场品牌测评、套餐价格对比、优惠码、Clash、小火箭及安卓客户端教程。',
+  inLanguage: 'zh-CN',
+};
+---
+<BaseLayout
+  title="梯子推荐与机场排行榜｜2026机场测评、价格对比 - TIZINEWS"
+  description="TIZINEWS 梯子观察提供机场推荐、梯子推荐、机场品牌测评、套餐价格对比、优惠码、Clash、小火箭及安卓客户端教程，帮助用户了解品牌资料与服务差异。"
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container reveal">
+      <div class="hero-kicker">TIZINEWS. · 中文梯子与机场独立内容平台</div>
+      <h1 class="hero-title">选之前，先看资料；<br />买之前，先看测评。</h1>
+      <p class="hero-subtitle">
+        机场推荐、品牌评测、套餐对比与客户端指南。把复杂的网络服务信息整理清楚，区分已核实资料与待核验指标，让每一次选择都有依据。
+      </p>
+      <div class="hero-actions">
+        <a href="#ranking" class="btn btn-primary">查看机场排行榜</a>
+        <a href="/reviews/" class="btn btn-outline">浏览最新测评</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ranking">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">01 / EDITORIAL RANKING</div>
+          <h2 class="section-title">2026 机场推荐排行榜</h2>
+          <p class="section-desc">
+            默认展示本期六个精选收录品牌（数据库支持动态扩展）。展示顺序为本期编辑推荐排序，非独立测速排名。
+          </p>
+        </div>
+        <a href="/recommend/" class="section-more">进入机场推荐中心 →</a>
+      </div>
+      <RankingTable brands={featuredBrands} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">02 / BRAND REVIEWS</div>
+          <h2 class="section-title">最新品牌独立测评</h2>
+          <p class="section-desc">
+            六篇独立撰写的深度品牌档案与套餐测评，如实区分已核实价格流量与待核验技术项。
+          </p>
+        </div>
+        <a href="/reviews/" class="section-more">查看全部测评 →</a>
+      </div>
+
+      <div class="editorial-list">
+        {allReviews.map((review) => (
+          <article class="editorial-row">
+            <div class="editorial-meta">#{String(review.data.displayRank).padStart(2, '0')} · {review.data.updatedAt}</div>
+            <div>
+              <h3 class="editorial-title">
+                <a href={`/reviews/${review.id}/`}>{review.data.title}</a>
+              </h3>
+              <p class="editorial-excerpt">{review.data.description}</p>
+            </div>
+            <a href={`/reviews/${review.id}/`} class="section-more">阅读测评 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">03 / PRICING COMPARISON</div>
+          <h2 class="section-title">套餐价格与折前每 GB 成本对比</h2>
+          <p class="section-desc">
+            所有价格均按折前标价记录；未核验折扣比例前不虚构折后价，优惠码实际优惠以服务商结算页面为准。
+          </p>
+        </div>
+        <a href="/brands/compare/" class="section-more">完整横向对比 →</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>推荐位</th>
+              <th>品牌</th>
+              <th>月付折前标价</th>
+              <th>月流量</th>
+              <th>折前每 GB</th>
+              <th>优惠码</th>
+              <th>线路/测速</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {featuredBrands.map((b) => (
+              <tr>
+                <td class="mono">#{String(b.displayRank).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                <td class="mono">¥{b.monthlyPrice}</td>
+                <td class="mono">{b.monthlyTraffic}GB</td>
+                <td class="mono">¥{getPricePerGB(b)}</td>
+                <td><span class="coupon-code">{b.couponCode}</span></td>
+                <td class="muted">待核验</td>
+                <td>
+                  <a href={b.editorialReview.reviewPath} class="accent" style="margin-right: 12px;">测评</a>
+                  <a href={b.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">注册↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">04 / CLIENTS & PROTOCOLS</div>
+          <h2 class="section-title">客户端百科与线路协议知识</h2>
+          <p class="section-desc">
+            覆盖 Windows、macOS、Android、iOS 主流客户端配置，并准确区分内核、协议、线路与 IP 类型。
+          </p>
+        </div>
+        <a href="/clients/" class="section-more">全部客户端教程 →</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="paper-panel">
+          <h3 style="margin-top: 0;">热门客户端教程</h3>
+          <ul style="padding-left: 20px; margin: 0;">
+            {clientArticles.map((art) => (
+              <li style="margin-bottom: 10px;">
+                <a href={`/clients/${art.id}/`}>{art.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="paper-panel">
+          <h3 style="margin-top: 0;">线路、IP 与协议知识</h3>
+          <ul style="padding-left: 20px; margin: 0;">
+            {routeArticles.map((art) => (
+              <li style="margin-bottom: 10px;">
+                <a href={`/routes/${art.id}/`}>{art.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <div class="section-eyebrow">05 / BEGINNER GUIDES</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">新手指南与排错</h2>
+          <div class="editorial-list">
+            {guideArticles.map((art) => (
+              <article class="editorial-row" style="grid-template-columns: 1fr;">
+                <div>
+                  <h3 class="editorial-title">
+                    <a href={`/${art.data.category}/${art.id}/`}>{art.data.title}</a>
+                  </h3>
+                  <p class="editorial-excerpt">{art.data.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow">06 / INDUSTRY NEWS</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">行业资讯与档案观察</h2>
+          <div class="editorial-list">
+            {newsArticles.map((art) => (
+              <article class="editorial-row" style="grid-template-columns: 1fr;">
+                <div>
+                  <div class="editorial-meta" style="margin-bottom: 4px;">{art.data.publishedAt} · {art.data.subcategory}</div>
+                  <h3 class="editorial-title">
+                    <a href={`/news/${art.id}/`}>{art.data.title}</a>
+                  </h3>
+                  <p class="editorial-excerpt">{art.data.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

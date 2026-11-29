@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="联系方式与资料勘误 - TIZINEWS 梯子观察"
+  description="联系 TIZINEWS 梯子观察编辑部提交品牌套餐价格变更、优惠码失效反馈或内容勘误。"
+  canonicalPath="/contact/"
+>
+  <article class="container">
+    <div class="reading-container" style="padding: 48px 0;">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '联系方式' }]} />
+      <h1 class="article-title">联系方式与资料勘误</h1>
+      <div class="prose">
+        <p>如果您发现本站收录的机场品牌出现套餐价格调整、优惠码失效、链接变更或技术细节勘误，欢迎联系编辑部核验更新。</p>
+        <ul>
+          <li><strong>编辑部邮箱</strong>：<code>editorial@tizinews.homes</code></li>
+          <li><strong>反馈说明</strong>：请在邮件中注明具体页面 URL、变更前后的事实依据与核验日期，以便我们保留完整的价格历史记录。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

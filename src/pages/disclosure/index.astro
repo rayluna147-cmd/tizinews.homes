@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_META } from '../../data/navigation';
+---
+<BaseLayout
+  title="商业推广披露声明 - TIZINEWS 梯子观察"
+  description="TIZINEWS 梯子观察商业推广与返佣链接公开披露说明，明确区分第三方推荐平台与服务商官方。"
+  canonicalPath="/disclosure/"
+>
+  <article class="container">
+    <div class="reading-container" style="padding: 48px 0;">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '推广披露' }]} />
+      <h1 class="article-title">商业推广披露声明</h1>
+      <div class="prose">
+        <p>{SITE_META.affiliateDisclosure}</p>
+        <p>所有指向第三方服务商的外部注册链接均已添加 <code>rel="nofollow sponsored noopener noreferrer"</code> 属性，并在链接附近作出明确提示。</p>
+        <p>TIZINEWS 梯子观察是独立第三方内容平台，不代表任何机场服务商官方，也不对第三方服务商未授权的退款、隐私、安全或服务可用性条款作出任何承诺。优惠码及实际优惠均以服务商结算页面为准。</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

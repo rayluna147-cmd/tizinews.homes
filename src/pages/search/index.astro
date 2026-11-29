@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="站内搜索｜搜索机场品牌、套餐、优惠码与教程 - TIZINEWS"
+  description="使用 Pagefind 站内搜索快速检索 TIZINEWS 梯子观察收录的机场品牌、套餐价格、优惠码、客户端教程与线路协议知识。"
+  canonicalPath="/search/"
+>
+  <section class="section">
+    <div class="container">
+      <div class="reading-container">
+        <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+        <div class="section-eyebrow">SITE SEARCH · PAGEFIND</div>
+        <h1 class="article-title">站内全文搜索</h1>
+        <p class="section-desc" style="margin-bottom: 28px;">
+          支持中文检索品牌名称（如光年梯、极连云）、优惠码（如 GNT80）、客户端（如 Clash Verge Rev、小火箭）以及线路与协议文章。
+        </p>
+
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+        <div id="search" data-pagefind-ignore></div>
+        <script is:inline src="/pagefind/pagefind-ui.js"></script>
+        <script is:inline>
+          window.addEventListener('DOMContentLoaded', () => {
+            if (typeof PagefindUI !== 'undefined') {
+              new PagefindUI({
+                element: '#search',
+                showSubResults: true,
+                translations: {
+                  placeholder: '输入品牌、优惠码、客户端或关键词，例如：光年梯、Clash、月付',
+                  zero_results: '未找到与“[SEARCH_TERM]”相关的内容，请尝试更换关键词。',
+                },
+              });
+            }
+          });
+        </script>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

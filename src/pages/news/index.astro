@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'news')
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+---
+<BaseLayout
+  title="行业资讯与观察｜客户端动态与品牌档案更新 - TIZINEWS"
+  description="TIZINEWS 梯子观察行业资讯栏目：基于公开来源与事实依据记录客户端维护状态、套餐档案更新与行业观察，拒绝编造传闻。"
+  canonicalPath="/news/"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '行业资讯' }]} />
+      <div class="section-eyebrow">INDUSTRY NEWS & LOGS</div>
+      <h1 class="article-title">行业资讯与档案观察</h1>
+      <p class="section-desc">
+        每条资讯均标明发布日期与来源依据，不编造未经核实的品牌公告或传闻。
+      </p>
+
+      <div class="editorial-list" style="margin-top: 28px;">
+        {articles.map((art) => (
+          <article class="editorial-row">
+            <div class="editorial-meta">{art.data.publishedAt} · {art.data.subcategory}</div>
+            <div>
+              <h2 class="editorial-title">
+                <a href={`/news/${art.id}/`}>{art.data.title}</a>
+              </h2>
+              <p class="editorial-excerpt">{art.data.description}</p>
+            </div>
+            <a href={`/news/${art.id}/`} class="section-more">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
