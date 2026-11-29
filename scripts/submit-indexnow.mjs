@@ -15,7 +15,8 @@ let key = process.env.INDEXNOW_KEY;
 if (!key) {
   const envPath = path.join(process.cwd(), '.env');
   if (fs.existsSync(envPath)) {
-    const match = fs.readFileSync(envPath, 'utf8').match(/^INDEXNOW_KEY=(.+)$/m);
+    const content = fs.readFileSync(envPath, 'utf8').replace(/^\uFEFF/, '');
+    const match = content.match(/^INDEXNOW_KEY=(.+)$/m);
     if (match) key = match[1].trim();
   }
 }
