@@ -23,7 +23,7 @@ const { brands, showReason = true } = Astro.props;
           <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
         </h3>
         <p class="rank-brand-meta">
-          本期编辑推荐第 {brand.displayRank} 位 · 线路/测速：待核验
+          本期编辑推荐第 {brand.displayRank} 位
         </p>
         {showReason && (
           <p class="rank-brand-meta" style="margin-top: 6px;">

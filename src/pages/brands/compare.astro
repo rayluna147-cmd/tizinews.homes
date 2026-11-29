@@ -40,7 +40,6 @@ const history = getPriceHistory();
               <th>月流量</th>
               <th>折前每 GB</th>
               <th>优惠码</th>
-              <th>线路/协议/速率</th>
               <th>操作</th>
             </tr>
           </thead>
@@ -53,7 +52,6 @@ const history = getPriceHistory();
                 <td class="mono">{b.monthlyTraffic}GB</td>
                 <td class="mono">¥{getPricePerGB(b)}</td>
                 <td><span class="coupon-code">{b.couponCode}</span></td>
-                <td class="muted">待核验</td>
                 <td>
                   <a href={b.editorialReview.reviewPath} class="accent" style="margin-right: 12px;">测评</a>
                   <a href={b.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">注册↗</a>
