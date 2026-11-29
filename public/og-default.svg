@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="TIZINEWS 梯子观察 — 选之前，先看资料；买之前，先看测评。">
-  <rect width="1200" height="630" fill="#F6F5F0"/>
-  <rect x="64" y="64" width="1072" height="502" fill="#FFFFFF" stroke="#E8E6DE" stroke-width="2"/>
-  <rect x="112" y="116" width="52" height="52" rx="8" fill="#24241F"/>
-  <path d="M125 130H151V136H141V156H135V136H125V130Z" fill="#F6F5F0"/>
-  <circle cx="150" cy="152" r="3.8" fill="#985B4A"/>
-  <text x="184" y="152" font-family="Inter, Manrope, sans-serif" font-size="34" font-weight="700" letter-spacing="0.08em" fill="#24241F">TIZINEWS<tspan fill="#985B4A">.</tspan></text>
-  <text x="415" y="150" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" letter-spacing="0.12em" fill="#77776E">梯子观察</text>
-  <line x1="112" y1="204" x2="1088" y2="204" stroke="#E8E6DE" stroke-width="1.5"/>
-  <text x="112" y="305" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="52" font-weight="700" fill="#24241F">选之前，先看资料；</text>
-  <text x="112" y="382" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="52" font-weight="700" fill="#24241F">买之前，先看测评。</text>
-  <text x="112" y="454" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" fill="#77776E">中文梯子推荐 · 机场排行榜 · 品牌测评 · 套餐价格对比 · 客户端教程</text>
-  <text x="112" y="518" font-family="IBM Plex Mono, monospace" font-size="20" fill="#985B4A">https://tizinews.homes</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="TIZINEWS 梯子观察">
+  <rect width="1200" height="630" fill="#0E1A2B"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#D9381E"/>
+  <rect x="72" y="72" width="1056" height="486" fill="#FFFFFF"/>
+  <rect x="72" y="72" width="1056" height="8" fill="#0E1A2B"/>
+  <text x="120" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="0.08em" fill="#0E1A2B">TIZINEWS</text>
+  <text x="392" y="154" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="600" letter-spacing="0.12em" fill="#D9381E">梯子观察</text>
+  <line x1="120" y1="192" x2="1080" y2="192" stroke="#0E1A2B" stroke-width="2"/>
+  <text x="120" y="295" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="54" font-weight="700" fill="#0E1A2B">选之前，先看资料；</text>
+  <text x="120" y="372" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="54" font-weight="700" fill="#0E1A2B">买之前，先看测评。</text>
+  <text x="120" y="446" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="24" fill="#475569">中文梯子推荐 · 机场排行榜 · 独立品牌测评 · 套餐价格对比 · 客户端百科</text>
+  <text x="120" y="512" font-family="'IBM Plex Mono', monospace" font-size="20" font-weight="600" fill="#D9381E">HTTPS://TIZINEWS.HOMES</text>
 </svg>

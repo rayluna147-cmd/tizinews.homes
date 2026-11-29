@@ -5,6 +5,7 @@ import { getFeaturedBrands, getPricePerGB } from '../data/brands';
 import { getCollection } from 'astro:content';
 
 const featuredBrands = getFeaturedBrands();
+const topThree = featuredBrands.slice(0, 3);
 const allReviews = (await getCollection('reviews')).sort((a, b) => a.data.displayRank - b.data.displayRank);
 const allArticles = await getCollection('articles');
 
@@ -28,16 +29,43 @@ const jsonLd = {
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <section class="hero">
-    <div class="container reveal">
-      <div class="hero-kicker">TIZINEWS. · 中文梯子与机场独立内容平台</div>
-      <h1 class="hero-title">选之前，先看资料；<br />买之前，先看测评。</h1>
-      <p class="hero-subtitle">
-        机场推荐、品牌评测、套餐对比与客户端指南。把复杂的网络服务信息整理清楚，区分已核实资料与待核验指标，让每一次选择都有依据。
-      </p>
-      <div class="hero-actions">
-        <a href="#ranking" class="btn btn-primary">查看机场排行榜</a>
-        <a href="/reviews/" class="btn btn-outline">浏览最新测评</a>
+  <section class="frontpage-hero">
+    <div class="container">
+      <div class="frontpage-grid reveal">
+        <div class="lead-story">
+          <div class="hero-kicker">EDITION 2026 · 独立第三方梯子与机场观察媒体</div>
+          <h1 class="hero-title">选之前，先看资料；<br />买之前，先看测评。</h1>
+          <p class="hero-subtitle">
+            TIZINEWS 梯子观察以新闻编辑部资料档案的方式，整理机场推荐排行、品牌深度测评、折前每 GB 价格对比与多平台客户端指南，严格区分已核实资料与待核验指标。
+          </p>
+          <div class="hero-actions">
+            <a href="#ranking" class="btn btn-accent">查看 2026 机场排行榜</a>
+            <a href="/reviews/" class="btn btn-primary">浏览品牌深度测评</a>
+            <a href="/brands/compare/" class="btn btn-outline">套餐价格对比</a>
+          </div>
+        </div>
+
+        <aside class="frontpage-brief" aria-label="本期榜单速览">
+          <div>
+            <h2 class="brief-heading">FRONT PAGE BRIEF · 本期推荐速览</h2>
+            <ul class="brief-list">
+              {topThree.map((b) => (
+                <li class="brief-item">
+                  <div>
+                    <a href={b.editorialReview.reviewPath}>#{String(b.displayRank).padStart(2, '0')} {b.name}</a>
+                    <div class="brief-meta">优惠码 {b.couponCode} · 折前 ¥{getPricePerGB(b)}/GB</div>
+                  </div>
+                  <div class="brief-meta" style="color: #FFFFFF; font-weight: 700;">
+                    ¥{b.monthlyPrice} / {b.monthlyTraffic}GB
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="brief-footnote">
+            注：以上为本期站内编辑推荐展示顺位，不等同于独立测速排名。线路与速率指标均如实标注为待核验，点击品牌可查看完整 5000 字资料测评。
+          </p>
+        </aside>
       </div>
     </div>
   </section>
@@ -46,10 +74,10 @@ const jsonLd = {
     <div class="container">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">01 / EDITORIAL RANKING</div>
+          <div class="section-eyebrow">01 / EDITORIAL LEDGER</div>
           <h2 class="section-title">2026 机场推荐排行榜</h2>
           <p class="section-desc">
-            默认展示本期六个精选收录品牌（数据库支持动态扩展）。展示顺序为本期编辑推荐排序，非独立测速排名。
+            默认展示本期六个精选收录品牌（数据库支持动态无限扩展）。所有价格均为折前标价，推广关系全程公开披露。
           </p>
         </div>
         <a href="/recommend/" class="section-more">进入机场推荐中心 →</a>
@@ -58,30 +86,32 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-paper">
     <div class="container">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">02 / BRAND REVIEWS</div>
+          <div class="section-eyebrow">02 / DEEP DIVE REVIEWS</div>
           <h2 class="section-title">最新品牌独立测评</h2>
           <p class="section-desc">
-            六篇独立撰写的深度品牌档案与套餐测评，如实区分已核实价格流量与待核验技术项。
+            六篇独立撰写的深度品牌档案与套餐测评，从不同预算与使用场景切入，拒绝模板复制与虚构数据。
           </p>
         </div>
         <a href="/reviews/" class="section-more">查看全部测评 →</a>
       </div>
 
-      <div class="editorial-list">
+      <div class="newsroom-grid">
         {allReviews.map((review) => (
-          <article class="editorial-row">
-            <div class="editorial-meta">#{String(review.data.displayRank).padStart(2, '0')} · {review.data.updatedAt}</div>
+          <article class="newsroom-card">
             <div>
-              <h3 class="editorial-title">
+              <div class="newsroom-card-kicker">
+                RANK #{String(review.data.displayRank).padStart(2, '0')} · {review.data.updatedAt}
+              </div>
+              <h3 class="newsroom-card-title">
                 <a href={`/reviews/${review.id}/`}>{review.data.title}</a>
               </h3>
-              <p class="editorial-excerpt">{review.data.description}</p>
+              <p class="newsroom-card-desc">{review.data.description}</p>
             </div>
-            <a href={`/reviews/${review.id}/`} class="section-more">阅读测评 →</a>
+            <a href={`/reviews/${review.id}/`} class="section-more">阅读完整测评 →</a>
           </article>
         ))}
       </div>
@@ -92,13 +122,13 @@ const jsonLd = {
     <div class="container">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">03 / PRICING COMPARISON</div>
+          <div class="section-eyebrow">03 / DATA COMPARISON</div>
           <h2 class="section-title">套餐价格与折前每 GB 成本对比</h2>
           <p class="section-desc">
             所有价格均按折前标价记录；未核验折扣比例前不虚构折后价，优惠码实际优惠以服务商结算页面为准。
           </p>
         </div>
-        <a href="/brands/compare/" class="section-more">完整横向对比 →</a>
+        <a href="/brands/compare/" class="section-more">完整横向对比与历史价格 →</a>
       </div>
 
       <div class="table-wrap">
@@ -126,7 +156,7 @@ const jsonLd = {
                 <td><span class="coupon-code">{b.couponCode}</span></td>
                 <td class="muted">待核验</td>
                 <td>
-                  <a href={b.editorialReview.reviewPath} class="accent" style="margin-right: 12px;">测评</a>
+                  <a href={b.editorialReview.reviewPath} class="accent" style="margin-right: 12px; font-weight: 600;">测评</a>
                   <a href={b.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">注册↗</a>
                 </td>
               </tr>
@@ -137,11 +167,11 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-dark">
     <div class="container">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">04 / CLIENTS & PROTOCOLS</div>
+          <div class="section-eyebrow">04 / TECHNICAL DESK</div>
           <h2 class="section-title">客户端百科与线路协议知识</h2>
           <p class="section-desc">
             覆盖 Windows、macOS、Android、iOS 主流客户端配置，并准确区分内核、协议、线路与 IP 类型。
@@ -151,8 +181,8 @@ const jsonLd = {
       </div>
 
       <div class="grid-2">
-        <div class="paper-panel">
-          <h3 style="margin-top: 0;">热门客户端教程</h3>
+        <div class="dark-panel">
+          <h3 style="margin-top: 0; font-family: var(--font-serif);">热门客户端教程</h3>
           <ul style="padding-left: 20px; margin: 0;">
             {clientArticles.map((art) => (
               <li style="margin-bottom: 10px;">
@@ -161,8 +191,8 @@ const jsonLd = {
             ))}
           </ul>
         </div>
-        <div class="paper-panel">
-          <h3 style="margin-top: 0;">线路、IP 与协议知识</h3>
+        <div class="dark-panel">
+          <h3 style="margin-top: 0; font-family: var(--font-serif);">线路、IP 与协议知识</h3>
           <ul style="padding-left: 20px; margin: 0;">
             {routeArticles.map((art) => (
               <li style="margin-bottom: 10px;">
@@ -180,7 +210,7 @@ const jsonLd = {
       <div class="grid-2">
         <div>
           <div class="section-eyebrow">05 / BEGINNER GUIDES</div>
-          <h2 class="section-title" style="margin-bottom: 16px;">新手指南与排错</h2>
+          <h2 class="section-title" style="margin-bottom: 18px;">新手指南与排错</h2>
           <div class="editorial-list">
             {guideArticles.map((art) => (
               <article class="editorial-row" style="grid-template-columns: 1fr;">
@@ -197,7 +227,7 @@ const jsonLd = {
 
         <div>
           <div class="section-eyebrow">06 / INDUSTRY NEWS</div>
-          <h2 class="section-title" style="margin-bottom: 16px;">行业资讯与档案观察</h2>
+          <h2 class="section-title" style="margin-bottom: 18px;">行业资讯与档案观察</h2>
           <div class="editorial-list">
             {newsArticles.map((art) => (
               <article class="editorial-row" style="grid-template-columns: 1fr;">

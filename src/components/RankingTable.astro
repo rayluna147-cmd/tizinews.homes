@@ -17,7 +17,7 @@ const { brands, showReason = true } = Astro.props;
 <div class="ranking-list">
   {brands.map((brand) => (
     <div class="ranking-item">
-      <div class="rank-num">#{String(brand.displayRank).padStart(2, '0')}</div>
+      <div class="rank-num">{String(brand.displayRank).padStart(2, '0')}</div>
       <div>
         <h3 class="rank-brand-name">
           <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
@@ -33,7 +33,7 @@ const { brands, showReason = true } = Astro.props;
       </div>
 
       <div>
-        <span class="rank-metric-label">月付标价（折前）</span>
+        <span class="rank-metric-label">月付折前标价</span>
         <span class="rank-metric-val">¥{brand.monthlyPrice}</span>
       </div>
 
